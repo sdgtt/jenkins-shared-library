@@ -61,8 +61,8 @@ class MATLABTests implements IStage {
         def statusCode = 0
         
         // try{
-        def cmd = 'whoami ; chown -R user $(pwd) ; ' 
-        cmd += 'sudo -u user IIO_URI="ip:'+ip+'" board="'+board+'" M2K_URI="'+gauntlet.getURIFromSerial(board)+'"'
+        def cmd = '' 
+        cmd += 'IIO_URI="ip:'+ip+'" board="'+board+'" M2K_URI="'+gauntlet.getURIFromSerial(board)+'"'
         cmd += ' elasticserver='+gauntEnv.elastic_server+' timeout -s KILL '+gauntEnv.matlab_timeout
         cmd += ' /usr/local/MATLAB/'+gauntEnv.matlab_release+'/bin/matlab -nosplash -nodesktop -nodisplay'
         cmd += ' -r "run(\'matlab_commands.m\');exit"'
